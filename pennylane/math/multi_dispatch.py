@@ -142,7 +142,7 @@ def multi_dispatch(argnum=None, tensor_list=None):
             for a in argnums:
                 # Only use extend if the marked argument really
                 # is a (native) python Sequence
-                if a in tensor_lists and isinstance(args[a], (list, tuple)):
+                if a in tensor_lists and a < len(args) and isinstance(args[a], (list, tuple)):
                     dispatch_args.extend(args[a])
                 else:
                     dispatch_args.append(args[a])
